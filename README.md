@@ -142,14 +142,28 @@ options.headerMap needs to be in the structure of:
 
 ```
 [
-    [xmlTag, csvHeader, type, parent],
-    [xmlTag, csvHeader, type, parent],
+    [xmlTag, csvHeader, type, parent, defaultValue],
+    [xmlTag, csvHeader, type, parent, defaultValue],
     ...
 ]
 ```
-* xmlTag and csvHeader must be the related fields
-* type must be integer, date or string
-* parent is optional, must be the parent tag in format of the XML tag
+* `xmlTag` is the source tag and `csvHeader` is the column name.
+* `type` must be integer, date or string.
+* `parent` is optional. Use `null` for a top-level field when supplying a default.
+* `defaultValue` is optional. Supply a string or number to use when the tag is missing or empty. With a default and a named parent, only that parent's child is used. Set `xmlTag` to `null` to add a constant column.
+
+For example, with `rootXMLElement: 'Person'`:
+
+```javascript
+headerMap: [
+  ['Name', 'name', 'string'],
+  ['Age', 'age', 'integer', null, 0],
+  ['City', 'city', 'string', 'Home', 'Unknown'],
+  [null, 'source', 'string', null, 'Directory']
+]
+```
+
+`<Person><Name>Ada</Name><Age/></Person>` produces the row `"Ada",0,"Unknown","Directory"`.
 
 
 ## <a name="test"></a>Testing
